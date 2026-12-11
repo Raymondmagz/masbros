@@ -21,8 +21,8 @@ export async function onRequestPost(context) {
       body: JSON.stringify({
         // 若尚未在 Resend 綁定自有網域，請保持 onboarding@resend.dev
         // 若已驗證網域（例如 masbros.com），可改為 "MasBros Website <noreply@你的網域.com>"
-        from: "MasBros Website <onboarding@resend.dev>",
-        to: ["masbrosma@outlook.com"],
+        from: "MasBros Website <noreply@masbros.us>",
+        to: ["interbuytrade@gmail.com"],
         reply_to: email,
         subject: `[MasBros Inquiry - ${type || "General"}] from ${name}`,
         text: `Name: ${name}\nReply-To Email: ${email}\nInquiry Type: ${type || "General"}\n\nMessage:\n${message}`
