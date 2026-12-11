@@ -444,8 +444,6 @@
     </div>
   </section>
 
-  
-
   <!-- Step-by-Step How It Works -->
   <section id="how-it-works" class="py-16 sm:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -810,11 +808,11 @@
               <textarea id="message" rows="3" required placeholder="Tell us about your shop, estimated quantity, or support question..." class="w-full px-4 py-3 rounded-xl border border-brand-border bg-brand-cream/60 text-sm focus:outline-none focus:border-brand-terracotta"></textarea>
             </div>
 
-            <button type="submit" class="w-full sm:w-auto bg-brand-charcoal hover:bg-brand-terracotta text-white font-display font-bold text-sm px-7 py-3.5 rounded-xl transition cursor-pointer">
-              Send Message to Masbros Technology Inc
+            <button id="inquiry-submit-btn" type="submit" class="w-full sm:w-auto bg-brand-charcoal hover:bg-brand-terracotta text-white font-display font-bold text-sm px-7 py-3.5 rounded-xl transition cursor-pointer">
+              <span id="inquiry-submit-text">Send Message to Masbros Technology Inc</span>
             </button>
 
-            <!-- Inline Confirmation Message Box (No browser alert) -->
+            <!-- Inline Confirmation / Error Message Box -->
             <div id="form-feedback" class="hidden p-4 rounded-xl bg-brand-sageLight border border-brand-sage/30 text-brand-sage text-sm font-medium">
               Thank you! Your inquiry has been received by <strong>Masbros Technology Inc</strong>. Our team will reply to your email shortly.
             </div>
@@ -999,15 +997,24 @@
           tab.classList.remove('bg-brand-cream', 'text-brand-charcoal', 'border-brand-border');
           tab.classList.add('bg-brand-terracotta', 'text-white', 'border-brand-terracotta');
 
-          // Update simulator content
-          document.getElementById('sim-badge').textContent = data.badge;
-          document.getElementById('sim-fibers').textContent = data.fibers;
-          document.getElementById('sim-title').textContent = data.title;
-          document.getElementById('sim-desc').textContent = data.desc;
-          document.getElementById('sim-tip').innerHTML = `<strong>Pro Tip:</strong> ${data.tip}`;
-          document.getElementById('sim-dial').textContent = data.dial;
-          document.getElementById('sim-time').textContent = data.time;
-          document.getElementById('sim-capacity').textContent = data.capacity;
+          // Update simulator content if elements exist
+          const elBadge = document.getElementById('sim-badge');
+          const elFibers = document.getElementById('sim-fibers');
+          const elTitle = document.getElementById('sim-title');
+          const elDesc = document.getElementById('sim-desc');
+          const elTip = document.getElementById('sim-tip');
+          const elDial = document.getElementById('sim-dial');
+          const elTime = document.getElementById('sim-time');
+          const elCapacity = document.getElementById('sim-capacity');
+
+          if (elBadge) elBadge.textContent = data.badge;
+          if (elFibers) elFibers.textContent = data.fibers;
+          if (elTitle) elTitle.textContent = data.title;
+          if (elDesc) elDesc.textContent = data.desc;
+          if (elTip) elTip.innerHTML = `<strong>Pro Tip:</strong> ${data.tip}`;
+          if (elDial) elDial.textContent = data.dial;
+          if (elTime) elTime.textContent = data.time;
+          if (elCapacity) elCapacity.textContent = data.capacity;
         });
       });
 
@@ -1032,15 +1039,58 @@
         });
       });
 
-      // 5. Wholesale & Support Form Submission Handler
+      // 5. Wholesale & Support Form Submission via /api/send-email
       const inquiryForm = document.getElementById('inquiry-form');
       const formFeedback = document.getElementById('form-feedback');
+      const submitBtn = document.getElementById('inquiry-submit-btn');
+      const submitText = document.getElementById('inquiry-submit-text');
 
       if (inquiryForm && formFeedback) {
-        inquiryForm.addEventListener('submit', (e) => {
+        inquiryForm.addEventListener('submit', async (e) => {
           e.preventDefault();
-          formFeedback.classList.remove('hidden');
-          inquiryForm.reset();
+
+          const payload = {
+            name: document.getElementById('name').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            type: document.getElementById('inquiry-type').value,
+            message: document.getElementById('message').value.trim()
+          };
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
+          }
+          if (submitText) submitText.textContent = 'Sending...';
+          formFeedback.classList.add('hidden');
+
+          try {
+            const response = await fetch('/api/send-email', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+
+            const result = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+              throw new Error(result.error || `Request failed (${response.status})`);
+            }
+
+            formFeedback.className = 'p-4 rounded-xl bg-brand-sageLight border border-brand-sage/30 text-brand-sage text-sm font-medium';
+            formFeedback.innerHTML = 'Thank you! Your inquiry has been received by <strong>Masbros Technology Inc</strong>. Our team will reply to your email shortly.';
+            formFeedback.classList.remove('hidden');
+            inquiryForm.reset();
+          } catch (err) {
+            formFeedback.className = 'p-4 rounded-xl bg-amber-50 border border-brand-terracotta/40 text-brand-terracottaDark text-sm font-medium';
+            formFeedback.textContent = `Unable to send message: ${err.message}`;
+            formFeedback.classList.remove('hidden');
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+            }
+            if (submitText) submitText.textContent = 'Send Message to Masbros Technology Inc';
+          }
         });
       }
     });
