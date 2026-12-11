@@ -114,15 +114,9 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
       <!-- Brand Logo -->
       <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
-        <div class="w-10 h-10 rounded-2xl bg-brand-terracotta text-white flex items-center justify-center shadow-sm group-hover:bg-brand-terracottaDark transition">
-          <!-- Custom Stylized Yarn Cake SVG Logo -->
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <ellipse cx="12" cy="12" rx="9" ry="6" />
-            <path d="M5 9.5C8 12.5 16 12.5 19 9.5" />
-            <path d="M4.5 13.5C8.5 16.5 15.5 16.5 19.5 13.5" />
-            <path d="M12 6V18" stroke-linecap="round" stroke-dasharray="2 2" />
-          </svg>
-        </div>
+        <img src="./images/logo.png"
+             alt="MasBros Logo"
+             class="h-10 sm:h-11 w-auto object-contain rounded-xl bg-white p-1 border border-brand-border shadow-xs group-hover:scale-105 transition" />
         <div>
           <span class="font-display font-extrabold text-xl tracking-tight text-brand-charcoal block leading-none">MasBros</span>
           <span class="text-[10px] uppercase tracking-widest text-brand-warmGray font-semibold">Craft Engineering</span>
@@ -132,7 +126,6 @@
       <!-- Desktop Navigation Links -->
       <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-brand-warmGray">
         <a href="#features" class="hover:text-brand-terracotta transition">Features</a>
-
         <a href="#how-it-works" class="hover:text-brand-terracotta transition">How It Works</a>
         <a href="#compare" class="hover:text-brand-terracotta transition">Compare</a>
         <a href="#specs" class="hover:text-brand-terracotta transition">Specs</a>
@@ -171,7 +164,6 @@
     <!-- Mobile Dropdown Menu -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-brand-border px-4 pt-3 pb-6 space-y-2 shadow-lg">
       <a href="#features" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-sand">Key Features</a>
-      <a href="#simulator" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-sand">Interactive Yarn &amp; Speed Guide</a>
       <a href="#how-it-works" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-sand">How It Works</a>
       <a href="#compare" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-sand">Electric vs. Hand Winder</a>
       <a href="#specs" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-sand">Technical Specifications</a>
@@ -220,13 +212,13 @@
               </svg>
             </a>
 
-            <a href="#simulator" 
+            <a href="#how-it-works" 
                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-sand text-brand-charcoal border border-brand-border font-display font-bold text-base px-7 py-4 rounded-2xl transition">
               <svg class="w-5 h-5 text-brand-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span>Test Speed Simulator</span>
+              <span>See How It Works</span>
             </a>
           </div>
 
@@ -247,83 +239,29 @@
           </div>
         </div>
 
-        <!-- Right Interactive Visual Product Showcase Card (No external hotlinked image dependencies) -->
+        <!-- Right Product Showcase Card -->
         <div class="lg:col-span-6">
-          <div class="relative bg-white rounded-3xl p-6 sm:p-8 border border-brand-border shadow-xl shadow-brand-charcoal/5">
+          <div class="relative bg-white rounded-3xl p-5 sm:p-7 border border-brand-border shadow-xl shadow-brand-charcoal/5">
             <!-- Top Status Pill inside Card -->
-            <div class="flex items-center justify-between gap-2 pb-5 border-b border-brand-border">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-brand-border">
               <div class="flex items-center gap-2">
                 <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                <span class="text-xs font-bold uppercase tracking-wider text-brand-warmGray">Live Interactive Preview</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-warmGray">Cake Capacity Comparison: 3 oz – 25 oz</span>
               </div>
               <span class="px-3 py-1 rounded-full bg-brand-sand text-brand-charcoal text-xs font-semibold">
                 Model: E-JUMBO
               </span>
             </div>
 
-            <!-- Stylized Vector Illustration of MasBros Electric Yarn Winder + Rotating Yarn Cake -->
-            <div class="my-6 bg-gradient-to-b from-brand-cream to-brand-sand/70 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden border border-brand-border/60">
-              
-              <!-- Floating Badge Top Left -->
-              <div class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur px-3 py-1.5 rounded-xl border border-brand-border shadow-xs text-xs font-semibold text-brand-charcoal flex items-center gap-1.5">
-                <span class="text-brand-terracotta">●</span> Whisper-Quiet &lt; 45dB
-              </div>
+            <!-- Product Photo: Winder & 3oz to 25oz Yarn Cakes -->
+            <div class="my-4 bg-brand-cream rounded-2xl p-3 sm:p-4 border border-brand-border/60 relative overflow-hidden">
+              <img src="./images/13332bd0-38f7-416d-84cd-6a3196245738.png"
+                   alt="MasBros Heavy Duty Electric Yarn Ball Winder with 3 oz, 5 oz, 10 oz, 16 oz, and 25 oz yarn cakes"
+                   class="w-full h-auto rounded-xl object-cover shadow-xs" />
 
-              <!-- Floating Badge Top Right -->
-              <div class="absolute top-3.5 right-3.5 bg-brand-sage text-white px-3 py-1.5 rounded-xl shadow-xs text-xs font-semibold">
-                Metal Gear Core
-              </div>
-
-              <!-- Interactive Animated Winder SVG -->
-              <div class="w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center my-2">
-                <svg viewBox="0 0 280 260" class="w-full h-full drop-shadow-md">
-                  <!-- Table Surface Line -->
-                  <rect x="20" y="218" width="240" height="10" rx="5" fill="#D5C8B8" />
-                  
-                  <!-- Heavy Duty Clamp Base -->
-                  <path d="M85 182 H195 V218 H85 Z" rx="8" fill="#2B2724" />
-                  <rect x="108" y="218" width="16" height="28" rx="4" fill="#4A443F" />
-                  <rect x="98" y="242" width="36" height="8" rx="4" fill="#D96B43" />
-
-                  <!-- Motor Housing Body -->
-                  <rect x="75" y="135" width="130" height="52" rx="18" fill="#FFFFFF" stroke="#E2D8CC" stroke-width="3" />
-                  <!-- Brand Accent Stripe -->
-                  <rect x="75" y="156" width="130" height="8" fill="#D96B43" />
-                  
-                  <!-- Stepless Speed Control Dial on Body -->
-                  <circle cx="172" cy="160" r="14" fill="#2B2724" />
-                  <line id="hero-dial-needle" x1="172" y1="160" x2="172" y2="149" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" />
-
-                  <!-- Metal Yarn Guide Arm -->
-                  <path d="M85 148 C42 148, 38 78, 76 78" fill="none" stroke="#8C837A" stroke-width="5" stroke-linecap="round" />
-                  <circle cx="78" cy="78" r="6" fill="none" stroke="#D96B43" stroke-width="3" />
-
-                  <!-- Incoming Yarn Strand -->
-                  <path d="M12 110 Q 45 95, 78 78 T 140 88" fill="none" stroke="#D96B43" stroke-width="3" stroke-dasharray="6 4" />
-
-                  <!-- Rotating Jumbo Yarn Cake Group -->
-                  <g id="hero-yarn-cake" style="transform-origin: 140px 92px;" class="animate-spin-medium">
-                    <!-- Main Jumbo Yarn Cake Body -->
-                    <rect x="86" y="54" width="108" height="76" rx="28" fill="#E07A55" />
-                    <!-- Woven Yarn Cross-Hatch Texture Lines -->
-                    <path d="M90 74 Q 140 96, 190 74" fill="none" stroke="#F4A282" stroke-width="3.5" stroke-linecap="round" />
-                    <path d="M88 92 Q 140 114, 192 92" fill="none" stroke="#C55A34" stroke-width="3.5" stroke-linecap="round" />
-                    <path d="M92 110 Q 140 88, 188 110" fill="none" stroke="#F4A282" stroke-width="3.5" stroke-linecap="round" />
-                    <path d="M105 56 Q 140 128, 175 56" fill="none" stroke="#B84F2B" stroke-width="2.5" opacity="0.7" />
-                    <path d="M175 56 Q 140 128, 105 56" fill="none" stroke="#F9B89F" stroke-width="2.5" opacity="0.7" />
-                    <!-- Center Bobbin Core -->
-                    <rect x="131" y="44" width="18" height="91" rx="6" fill="#F3ECE2" stroke="#D5C8B8" stroke-width="2" />
-                  </g>
-                </svg>
-              </div>
-
-              <!-- Interactive Hero Dial Control Bar -->
-              <div class="w-full max-w-sm bg-white rounded-2xl p-3.5 border border-brand-border shadow-xs">
-                <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
-                  <span class="text-brand-warmGray">Try Stepless Speed Dial:</span>
-                  <span id="hero-speed-label" class="text-brand-terracotta font-bold">Medium (55% — Worsted)</span>
-                </div>
-                <input id="hero-speed-slider" type="range" min="10" max="100" value="55" aria-label="Preview Winder Speed" class="w-full speed-slider" />
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-brand-warmGray px-1">
+                <span class="font-semibold text-brand-charcoal">● Whisper-Quiet &lt; 45dB • Metal Gear Core</span>
+                <span>3 oz • 5 oz • 10 oz • 16 oz • 25 oz</span>
               </div>
             </div>
 
@@ -445,9 +383,9 @@
   </section>
 
   <!-- Step-by-Step How It Works -->
-  <section id="how-it-works" class="py-16 sm:py-24 bg-white">
+  <section id="how-it-works" class="py-16 sm:py-24 bg-brand-sand/50 border-t border-brand-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-terracotta">Ready in Under 60 Seconds</span>
         <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-charcoal">
           How It Works: 3 Simple Steps
@@ -455,6 +393,13 @@
         <p class="text-brand-warmGray text-base">
           No complicated assembly or wrenches needed. Unbox, clamp, assemble the guiding arm and wind your first center-pull yarn cake right away.
         </p>
+      </div>
+
+      <!-- Lifestyle Usage Banner Photo -->
+      <div class="mb-12 rounded-3xl overflow-hidden border border-brand-border bg-white shadow-sm">
+        <img src="./images/1464625.jpg"
+             alt="Crafter knitting in a sunlit garden with MasBros electric yarn winder and colorful cakes"
+             class="w-full max-h-[440px] object-cover object-center" />
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -659,11 +604,18 @@
   <!-- Crafter Testimonials -->
   <section class="py-16 sm:py-20 bg-brand-cream border-t border-brand-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-terracotta">Verified Crafter Stories</span>
         <h2 class="font-display font-extrabold text-3xl text-brand-charcoal mt-1">
           Made for Pain-Free Crafting
         </h2>
+      </div>
+
+      <!-- Garden Winding Showcase Photo -->
+      <div class="mb-10 rounded-3xl overflow-hidden border border-brand-border bg-white shadow-xs">
+        <img src="./images/aad.png"
+             alt="MasBros electric yarn winder winding a large purple yarn cake on an outdoor garden table"
+             class="w-full max-h-[420px] object-cover object-center" />
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -828,9 +780,9 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
         <div class="md:col-span-5 space-y-3">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-brand-terracotta text-white flex items-center justify-center font-display font-extrabold">
-              M
-            </div>
+            <img src="./images/logo.png"
+                 alt="MasBros Logo"
+                 class="h-10 w-auto object-contain rounded-xl bg-white p-1" />
             <span class="font-display font-extrabold text-xl text-white">MasBros</span>
           </div>
           <p class="text-sm text-brand-cream/70 max-w-sm leading-relaxed">
@@ -845,7 +797,7 @@
           <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs">Quick Links</h4>
           <ul class="space-y-2">
             <li><a href="#features" class="hover:text-brand-terracotta transition">Features</a></li>
-      
+            <li><a href="#how-it-works" class="hover:text-brand-terracotta transition">How It Works</a></li>
             <li><a href="#specs" class="hover:text-brand-terracotta transition">Specifications</a></li>
             <li><a href="#faq" class="hover:text-brand-terracotta transition">FAQ</a></li>
           </ul>
@@ -906,119 +858,7 @@
         });
       }
 
-      // 2. Hero Interactive Speed Dial Preview
-      const speedSlider = document.getElementById('hero-speed-slider');
-      const speedLabel = document.getElementById('hero-speed-label');
-      const yarnCake = document.getElementById('hero-yarn-cake');
-      const dialNeedle = document.getElementById('hero-dial-needle');
-
-      if (speedSlider && speedLabel && yarnCake && dialNeedle) {
-        speedSlider.addEventListener('input', (e) => {
-          const val = parseInt(e.target.value, 10);
-          let category = 'Medium — Worsted';
-          let duration = '2.6s';
-
-          if (val <= 35) {
-            category = 'Gentle — Lace / Mohair';
-            duration = '5.5s';
-          } else if (val <= 70) {
-            category = 'Balanced — DK / Worsted';
-            duration = '2.4s';
-          } else {
-            category = 'Turbo — Chunky / Acrylic';
-            duration = '0.95s';
-          }
-
-          speedLabel.textContent = `${category} (${val}%)`;
-          yarnCake.style.animationDuration = duration;
-
-          // Rotate visual dial needle (-120deg to +120deg)
-          const angle = -120 + (val / 100) * 240;
-          dialNeedle.setAttribute('transform', `rotate(${angle} 172 160)`);
-        });
-      }
-
-      // 3. Interactive Yarn Weight & Speed Simulator Tabs
-      const yarnPresets = {
-        lace: {
-          badge: 'Delicate Fiber Mode',
-          fibers: 'Ideal for: Mohair, Silk, Merino Sock Yarn, Lace Shawls',
-          title: 'Gentle Start & Snag-Free Tension',
-          desc: 'Fine threads require low initial torque so delicate plies never stretch or snap. Set the MasBros stepless dial to 25%–35% and guide lightly with two fingers for a dense, glass-smooth cake.',
-          tip: 'Pair with an umbrella swift and start at the lowest click of the dial for the first 10 rotations before nudging speed up to 30%.',
-          dial: '25% – 35%',
-          time: '~1 min 45 sec',
-          capacity: 'Up to 14 oz (400g)'
-        },
-        worsted: {
-          badge: 'Everyday Sweet Spot',
-          fibers: 'Ideal for: Worsted Wool, Cotton Dishcloth Yarn, DK Sweater Skeins',
-          title: 'Smooth, Even-Tension Sweater Cakes',
-          desc: 'Medium-weight yarns wind effortlessly at mid-range RPMs. The stainless steel pigtail guide keeps cross-winding uniform so your cake stands flat on any table without collapsing.',
-          tip: 'Hold the incoming strand lightly between your thumb and forefinger about 10 inches ahead of the metal guide for a firm, stackable cake.',
-          dial: '50% – 65%',
-          time: '~1 min 05 sec',
-          capacity: 'Up to 16 oz (450g)'
-        },
-        bulky: {
-          badge: 'High-Torque Mode',
-          fibers: 'Ideal for: Chunky Merino, Velvet, Cozy Cardigan Yarns',
-          title: 'Heavy-Duty Power Without Slowdowns',
-          desc: 'Thanks to internal metal gears and a high-torque motor, MasBros powers through thick bulky strands that stall ordinary plastic hand winders.',
-          tip: 'Ensure the table clamp is tightened snugly before winding 12oz+ bulky skeins at higher speeds.',
-          dial: '70% – 85%',
-          time: '~45 sec (100g)',
-          capacity: 'Up to 14 oz (400g)'
-        },
-        jumbo: {
-          badge: 'Blanket Yarn Mode',
-          fibers: 'Ideal for: Chenille Blanket Yarn, Super Bulky Plush Fibers',
-          title: 'Tame Giant Blanket Skeins in Minutes',
-          desc: 'Turn unwieldy store-bought blanket skeins into neat, compact center-pull cakes that never tangle mid-row.',
-          tip: 'Guide chenille yarn smoothly without pinching too tightly so the plush pile stays lofty and uncrushed.',
-          dial: '65% – 80%',
-          time: '~40 sec (100g)',
-          capacity: '10 – 12 oz (340g)'
-        }
-      };
-
-      const yarnTabs = document.querySelectorAll('.yarn-tab');
-      yarnTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          const key = tab.getAttribute('data-yarn');
-          const data = yarnPresets[key];
-          if (!data) return;
-
-          // Update active button styles
-          yarnTabs.forEach(btn => {
-            btn.classList.remove('bg-brand-terracotta', 'text-white', 'border-brand-terracotta');
-            btn.classList.add('bg-brand-cream', 'text-brand-charcoal', 'border-brand-border');
-          });
-          tab.classList.remove('bg-brand-cream', 'text-brand-charcoal', 'border-brand-border');
-          tab.classList.add('bg-brand-terracotta', 'text-white', 'border-brand-terracotta');
-
-          // Update simulator content if elements exist
-          const elBadge = document.getElementById('sim-badge');
-          const elFibers = document.getElementById('sim-fibers');
-          const elTitle = document.getElementById('sim-title');
-          const elDesc = document.getElementById('sim-desc');
-          const elTip = document.getElementById('sim-tip');
-          const elDial = document.getElementById('sim-dial');
-          const elTime = document.getElementById('sim-time');
-          const elCapacity = document.getElementById('sim-capacity');
-
-          if (elBadge) elBadge.textContent = data.badge;
-          if (elFibers) elFibers.textContent = data.fibers;
-          if (elTitle) elTitle.textContent = data.title;
-          if (elDesc) elDesc.textContent = data.desc;
-          if (elTip) elTip.innerHTML = `<strong>Pro Tip:</strong> ${data.tip}`;
-          if (elDial) elDial.textContent = data.dial;
-          if (elTime) elTime.textContent = data.time;
-          if (elCapacity) elCapacity.textContent = data.capacity;
-        });
-      });
-
-      // 4. Interactive Accordion FAQ
+      // 2. Interactive Accordion FAQ
       document.querySelectorAll('.faq-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const panel = btn.nextElementSibling;
@@ -1039,7 +879,7 @@
         });
       });
 
-      // 5. Wholesale & Support Form Submission via /api/send-email
+      // 3. Wholesale & Support Form Submission via /api/send-email
       const inquiryForm = document.getElementById('inquiry-form');
       const formFeedback = document.getElementById('form-feedback');
       const submitBtn = document.getElementById('inquiry-submit-btn');
