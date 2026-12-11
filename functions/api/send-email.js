@@ -15,7 +15,7 @@ export async function onRequestPost(context) {
     const resendResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${env.RESEND_API_KEY_V2}`,
+        "Authorization": `Bearer ${env.RESEND_API_KEY_V3}`,
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
